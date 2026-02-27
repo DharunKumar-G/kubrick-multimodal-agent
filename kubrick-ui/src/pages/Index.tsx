@@ -74,7 +74,7 @@ const Index = () => {
       uploadedVideos.forEach(async (video) => {
         if (video.taskId && video.processingStatus === 'in_progress') {
           try {
-            const response = await fetch(`http://localhost:8080/task-status/${video.taskId}`);
+            const response = await fetch(`https://kubrick-api.ashydune-7443625c.centralindia.azurecontainerapps.io/task-status/${video.taskId}`);
             if (response.ok) {
               const data = await response.json();
               if (data.status === 'completed' || data.status === 'failed') {
@@ -142,7 +142,7 @@ const Index = () => {
       }
       
 
-      const response = await fetch('http://localhost:8080/chat', {
+      const response = await fetch('https://kubrick-api.ashydune-7443625c.centralindia.azurecontainerapps.io/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -231,7 +231,7 @@ const Index = () => {
       const formData = new FormData();
       formData.append('file', file);
       
-      const uploadResponse = await fetch('http://localhost:8080/upload-video', {
+      const uploadResponse = await fetch('https://kubrick-api.ashydune-7443625c.centralindia.azurecontainerapps.io/upload-video', {
         method: 'POST',
         body: formData,
       });
@@ -245,7 +245,7 @@ const Index = () => {
       setUploadProgress(50);
       
       // Step 2: Start video processing
-      const processResponse = await fetch('http://localhost:8080/process-video', {
+      const processResponse = await fetch('https://kubrick-api.ashydune-7443625c.centralindia.azurecontainerapps.io/process-video', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

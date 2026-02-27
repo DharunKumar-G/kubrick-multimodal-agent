@@ -1,11 +1,11 @@
-<h1 align="center">Kubrick Course</h1>
+<h1 align="center">Kubrick AI — Multimodal MCP Agent</h1>
 <p align="center">
     <img alt="logo" src="static/hal_9000.png" width=100 />
     <h4 align="center" >Hi Dave...</h4>
 </p>
 <hr>
 <p align="center">
-    <h4 align="center">Learn to build AI Agents that can understand images, text, audio and videos.</h3>
+    <h4 align="center">An AI Agent that can understand images, text, audio and videos.</h3>
 </p>
 
 <p align="center"> A <b>free, Open-source</b> course by <a href="https://theneuralmaze.substack.com"> The Neural Maze </a> and <a href="https://neuralbits.substack.com">Neural Bits</a> in collaboration with <a href="https://github.com/pixeltable">Pixeltable</a> and <a href="https://github.com/comet-ml/opik">Opik</a>
@@ -13,6 +13,84 @@
 </br>
 <img alt="logo" src="kubrick-api/static/agent_architecture.gif" width=1000 />
 </br>
+
+---
+
+## 🚀 Live Deployment
+
+Kubrick is deployed on **Azure Container Apps** (Central India region):
+
+| Service | URL |
+|---------|-----|
+| **🎬 Kubrick UI** | [https://kubrick-ui.ashydune-7443625c.centralindia.azurecontainerapps.io](https://kubrick-ui.ashydune-7443625c.centralindia.azurecontainerapps.io) |
+| **⚡ Agent API** | [https://kubrick-api.ashydune-7443625c.centralindia.azurecontainerapps.io](https://kubrick-api.ashydune-7443625c.centralindia.azurecontainerapps.io) |
+| **🔌 MCP Server** | Internal (accessible within the Azure Container Apps environment) |
+
+---
+
+## 🛠️ Tech Stack & Functionality
+
+### Languages
+| Language | Usage |
+|----------|-------|
+| **Python 3.12** | Backend — MCP Server, Agent API, video processing pipeline |
+| **TypeScript** | Frontend — React-based chat UI |
+
+### Frameworks & Libraries
+| Framework | Role |
+|-----------|------|
+| **FastMCP** | Model Context Protocol server — exposes tools, prompts, and resources to the agent |
+| **FastAPI** | RESTful API layer connecting the UI to the agent backend |
+| **React 18 + Vite** | Single-page chat application UI with real-time video interactions |
+| **Tailwind CSS** | Utility-first CSS framework for responsive UI styling |
+| **Groq SDK** | LLM inference client for Llama 4 Scout & Maverick models |
+| **Instructor** | Structured output extraction from LLM responses |
+| **Pixeltable** | Multimodal data processing — video frame extraction, embeddings, and stateful agent memory |
+| **Sentence Transformers** | Text/image embedding generation for semantic video search |
+| **PyTorch + Transformers** | ML model runtime for vision-language models and embeddings |
+| **OpenAI SDK** | Image captioning and embedding generation via OpenAI API |
+| **PyAV (ffmpeg)** | Video decoding, frame sampling, and clip extraction |
+
+### Databases & Storage
+| Technology | Purpose |
+|------------|---------|
+| **PostgreSQL (via Pixeltable)** | Embedded database for video metadata, frame embeddings, and agent memory |
+| **Azure Shared Volumes** | Shared media storage across MCP Server, API, and UI containers |
+
+### Infrastructure & DevOps
+| Tool | Role |
+|------|------|
+| **Docker & Docker Compose** | Containerization of all 3 services with shared networking |
+| **Azure Container Apps** | Cloud deployment — auto-scaling, managed containers |
+| **Azure Container Registry** | Private Docker image registry |
+| **Nginx** | Static file serving and reverse proxy for the UI |
+| **uv** | Fast Python package manager (replaces pip/poetry) |
+
+### Observability & LLMOps
+| Tool | Purpose |
+|------|---------|
+| **Opik (by Comet)** | LLM tracing, prompt versioning, and agent observability |
+| **MCP Inspector** | Debugging and testing MCP server tools/prompts locally |
+
+### Core Functionality
+- **🎥 Video Processing Pipeline** — Upload videos, extract frames, generate captions & embeddings, and build a searchable video index
+- **🔍 Semantic Video Search** — Query videos using natural language or images to find relevant clips
+- **🤖 MCP Tool-Use Agent** — Groq-powered agent (Llama 4 Scout/Maverick) that routes queries, selects tools, and generates responses
+- **💬 Real-time Chat Interface** — HAL 9000-themed chat UI with video upload, image attachment, and video clip playback
+- **🧠 Agent Memory** — Persistent conversation memory via Pixeltable for contextual multi-turn interactions
+- **📡 MCP Protocol** — Full Model Context Protocol implementation with tools, prompts, and resources over streamable HTTP
+
+### Architecture Overview
+```
+┌─────────────┐     ┌──────────────┐     ┌──────────────┐
+│  Kubrick UI │────▶│  Kubrick API │────▶│  Kubrick MCP │
+│  (React)    │     │  (FastAPI)   │     │  (FastMCP)   │
+│  Port 3000  │     │  Port 8080   │     │  Port 9090   │
+└─────────────┘     └──────────────┘     └──────────────┘
+                     │ Groq (LLM)         │ OpenAI (Embed)
+                     │ Opik (Trace)       │ Pixeltable (DB)
+                     │ Memory (PT)        │ PyTorch (ML)
+```
 
 ---
 
