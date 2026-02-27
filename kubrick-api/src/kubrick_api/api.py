@@ -62,6 +62,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Ensure shared_media directory exists (needed when not using Docker volumes)
+Path("shared_media").mkdir(parents=True, exist_ok=True)
+
 # Mount static files for media serving
 app.mount("/media", StaticFiles(directory="shared_media"), name="media")
 
