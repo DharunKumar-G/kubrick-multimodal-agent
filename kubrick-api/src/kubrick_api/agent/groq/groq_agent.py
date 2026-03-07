@@ -116,7 +116,7 @@ class GroqAgent(BaseAgent):
         tool_use_system_prompt = self.tool_use_system_prompt.format(
             is_image_provided=bool(image_base64),
         )
-        chat_history = self._build_chat_history(tool_use_system_prompt, message)
+        chat_history = self._build_chat_history(tool_use_system_prompt, message, image_base64)
 
         response = (
             self.client.chat.completions.create(
